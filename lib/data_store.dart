@@ -55,5 +55,5 @@ class BridalStore {
     for (final key in _keys) key: all(key),
   };
 
-  double number(dynamic value) => double.tryParse('\${value ?? 0}') ?? 0;
+  double number(dynamic value) => double.tryParse('value?.toString() ?? '0'') ?? 0;
 }
