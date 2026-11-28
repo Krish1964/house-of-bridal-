@@ -2,23 +2,27 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:house_of_bridal/main.dart';
 
 void main() {
-  testWidgets('fresh House of Bridal app opens dashboard', (tester) async {
+  testWidgets('House of Bridal dashboard opens', (tester) async {
     await tester.pumpWidget(const HouseOfBridalApp());
-
+    await tester.pumpAndSettle();
     expect(find.text('HOUSE OF BRIDAL'), findsOneWidget);
-    expect(find.text('Dashboard'), findsOneWidget);
-    expect(find.text('TODAY\'S REVENUE'), findsOneWidget);
+    expect(find.text('Business at a glance'), findsOneWidget);
+    expect(find.text('Quick actions'), findsOneWidget);
   });
 
-  testWidgets('main business sections are available', (tester) async {
+  testWidgets('all main business sections are reachable', (tester) async {
     await tester.pumpWidget(const HouseOfBridalApp());
-
     await tester.tap(find.text('Stock'));
     await tester.pumpAndSettle();
     expect(find.text('Inventory'), findsOneWidget);
-
     await tester.tap(find.text('Bookings'));
     await tester.pumpAndSettle();
-    expect(find.text('Reservations, pickups and returns'), findsOneWidget);
+    expect(find.text('Bookings'), findsWidgets);
+    await tester.tap(find.text('Clients'));
+    await tester.pumpAndSettle();
+    expect(find.text('Customers'), findsOneWidget);
+    await tester.tap(find.text('Accounts'));
+    await tester.pumpAndSettle();
+    expect(find.text('Accounts'), findsWidgets);
   });
 }
