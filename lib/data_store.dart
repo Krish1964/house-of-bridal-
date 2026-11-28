@@ -19,8 +19,9 @@ class BridalStore {
     return decoded.map((e) => Map<String, dynamic>.from(e as Map)).toList();
   }
 
-  Future<void> saveAll(String key, List<Map<String, dynamic>> rows) async =>
-      _prefs.setString(key, jsonEncode(rows));
+  Future<void> saveAll(String key, List<Map<String, dynamic>> rows) async {
+    await _prefs.setString(key, jsonEncode(rows));
+  }
 
   Future<void> add(String key, Map<String, dynamic> row) async {
     final rows = all(key);
