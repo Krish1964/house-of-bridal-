@@ -71,7 +71,7 @@ class _BridalHomeState extends State<BridalHome> {
           if(context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Backup JSON copied to clipboard. Save it in a safe place.')));
         })
       ]),
-      body: tab == 0 ? _dashboard(stock,bookings,clients,income,expenses,pending) : _records(features[tab-1], revision),
+      body: tab == 0 ? _dashboard(stock,bookings,clients,income,expenses,pending) : _records(features[tab-1]),
       floatingActionButton: tab == 0 ? null : FloatingActionButton.extended(
         backgroundColor: const Color(0xFFAD526F), foregroundColor: Colors.white,
         onPressed:()=>_form(features[tab-1],null), icon:const Icon(Icons.add),
@@ -123,7 +123,7 @@ class _BridalHomeState extends State<BridalHome> {
   Widget _hero(String label,String value)=>Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(value,style:const TextStyle(color:Colors.white,fontSize:18,fontWeight:FontWeight.w800)),Text(label,style:const TextStyle(color:Colors.white70,fontSize:10))]));
   Widget _tile(String label,String value,IconData icon)=>Container(padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(16),border:Border.all(color:const Color(0xFFF0E4E8))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[Icon(icon,color:const Color(0xFFAD526F)),Text(value,style:const TextStyle(fontSize:21,fontWeight:FontWeight.w900)),Text(label,style:const TextStyle(color:Color(0xFF887A80)))]));
   
-  Widget _records(Feature feature,int rev) {
+  Widget _records(Feature feature) {
     final rows=BridalStore.instance.all(feature.key);
     return ListView(padding:const EdgeInsets.all(16),children:[
       Text(feature.title,style:const TextStyle(fontSize:24,fontWeight:FontWeight.w800)),
