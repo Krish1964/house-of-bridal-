@@ -51,8 +51,7 @@ class BridalHome extends StatefulWidget {
 
 class _BridalHomeState extends State<BridalHome> {
   int tab = 0;
-  int revision = 0;
-  void changed() => setState(() => revision++);
+  void changed() => setState(() {});
   @override
   Widget build(BuildContext context) {
     final store = BridalStore.instance;
