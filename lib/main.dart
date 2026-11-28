@@ -95,7 +95,7 @@ class DashboardPage extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: const LinearGradient(colors: [Color(0xFFB94F70), Color(0xFF8F3858)], begin: Alignment.topLeft, end: Alignment.bottomRight),
             borderRadius: BorderRadius.circular(24),
-            boxShadow: [BoxShadow(color: rose.withOpacity(.20), blurRadius: 20, offset: const Offset(0, 9))],
+            boxShadow: [BoxShadow(color: rose.withValues(alpha: .20), blurRadius: 20, offset: const Offset(0, 9))],
           ),
           child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('TODAY’S OVERVIEW', style: TextStyle(color: Colors.white70, fontSize: 11, letterSpacing: 1.5, fontWeight: FontWeight.w700)),
