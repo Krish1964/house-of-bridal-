@@ -1,37 +1,39 @@
 # House of Bridal
 
-A fresh Flutter application for bridal outfit rental and boutique business management.
+Flutter business-management app for a bridal outfit rental and boutique.
 
-## App foundation
-- Clean House of Bridal app shell and blush/rose visual theme
-- Dashboard overview for revenue, bookings, pending balances and returns
-- Main navigation for Home, Inventory, Bookings, Customers and Accounts
-- Initial widget smoke tests for dashboard and navigation
-- Android APK build workflow through GitHub Actions
+## Implemented in this branch
+- Dashboard totals calculated from saved business records.
+- Inventory records: outfit name, category, SKU, size, colour, pricing, deposit, status, photo URL and notes.
+- Booking records: customer, phone, outfit, pickup/return dates, total, advance, status and notes.
+- Booking date validation and basic same-outfit overlapping-date conflict check.
+- Customer records: contact details, address, measurements and preferences.
+- Accounts records for income and expenses, with net recorded income summary.
+- Local persistence on the device using SharedPreferences.
+- Edit and delete actions for records.
+- Printable PDF booking invoice with total, advance and balance.
+- JSON backup export by copying the data to the device clipboard.
+- Android APK build workflow and widget smoke tests.
 
-## Build locally
-```bash
+## Run and test
+\`\`\`bash
 flutter pub get
 flutter test
 flutter analyze
 flutter run
-```
+\`\`\`
 
 ## Android release
-```bash
+\`\`\`bash
 flutter build apk --release
-```
+\`\`\`
 
-## Development roadmap
-1. Inventory catalogue: photos, item codes, sizes, colours, rental rates and availability
-2. Booking management: calendar, reservations, pickup/return, deposits and reminders
-3. Customer records: contact details, preferences, measurements and booking history
-4. Billing: invoices, discounts, advances, balance payments and PDF receipts
-5. Accounts: income, expenses, cash/bank and profit-loss reports
-6. Staff accounts, roles and activity history
-7. WhatsApp notifications and customer communication
-8. Secure sign-in, local database, backup and cloud sync
-9. Shop settings, branding and invoice configuration
+## Important current limitations
+- Data is stored locally on one device. It is not cloud-synced between phones.
+- Backup currently copies JSON to the clipboard; restore/import and scheduled backups are not yet implemented.
+- Outfit photo URL is stored as text; camera/gallery upload is not yet implemented.
+- Booking conflict checking is a basic same-name/date overlap check, not a full inventory reservation engine.
+- Invoice uses default shop branding; shop profile, tax/GST configuration and custom invoice numbering are not yet implemented.
+- WhatsApp automation, payment gateway, staff login/permissions, biometric lock and online customer booking require additional integrations and setup.
 
-## Status
-This is the clean-start foundation. The current screens establish the app structure and navigation; full business workflows, persistent data storage, authentication, external integrations and production release checks are not yet complete.
+Do not treat a successful APK build as proof that every planned integration is production-ready.
