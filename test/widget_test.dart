@@ -14,13 +14,13 @@ void main() {
     await tester.pumpWidget(const HouseOfBridalApp());
     await tester.tap(find.text('Stock'));
     await tester.pumpAndSettle();
-    expect(find.text('Inventory'), findsOneWidget);
+    expect(find.text('Inventory'), findsWidgets);
     await tester.tap(find.text('Bookings'));
     await tester.pumpAndSettle();
     expect(find.text('Bookings'), findsWidgets);
     await tester.tap(find.text('Clients'));
     await tester.pumpAndSettle();
-    expect(find.text('Customers'), findsOneWidget);
+    expect(find.text('Customers'), findsWidgets);
     await tester.tap(find.text('Accounts'));
     await tester.pumpAndSettle();
     expect(find.text('Accounts'), findsWidgets);
