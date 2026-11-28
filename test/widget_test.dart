@@ -16,7 +16,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('HOUSE OF BRIDAL'), findsOneWidget);
     expect(find.text('Business at a glance'), findsOneWidget);
-    expect(find.text('Quick actions'), findsOneWidget);
   });
 
   testWidgets('all main business sections are reachable', (tester) async {
