@@ -1,7 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:house_of_bridal/data_store.dart';
 import 'package:house_of_bridal/main.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await BridalStore.instance.init();
+  });
+
   testWidgets('House of Bridal dashboard opens', (tester) async {
     await tester.pumpWidget(const HouseOfBridalApp());
     await tester.pumpAndSettle();
