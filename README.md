@@ -1,37 +1,37 @@
 # House of Bridal
 
-A premium pink-themed Flutter app for managing a bridal outfit rental business.
+A fresh Flutter application for bridal outfit rental and boutique business management.
 
-## Current foundation
-- Flutter Android app structure
-- Premium blush/rose visual theme
-- Dashboard with business overview
-- Bottom navigation for Home, Stock, Bookings, Clients and Accounts
-- Starter screens for the main business modules
+## App foundation
+- Clean House of Bridal app shell and blush/rose visual theme
+- Dashboard overview for revenue, bookings, pending balances and returns
+- Main navigation for Home, Inventory, Bookings, Customers and Accounts
+- Initial widget smoke tests for dashboard and navigation
+- Android APK build workflow through GitHub Actions
 
-## Planned modules
-1. Inventory catalogue with outfit photos, sizes, availability and rental pricing
-2. Booking calendar with pickup, return and overdue tracking
-3. Customer profiles, rental history and notes
-4. Billing, deposits, balance payments and printable receipts
-5. Income, expenses, cashbook and profit reports
-6. Staff roles, audit history and secure access
-7. WhatsApp-ready booking and payment reminders
-8. Backup, restore and cloud sync
-
-## Build
-This is a Flutter project. Install Flutter, then run:
-
+## Build locally
 ```bash
 flutter pub get
+flutter test
+flutter analyze
 flutter run
 ```
 
-For an Android release APK:
-
+## Android release
 ```bash
 flutter build apk --release
 ```
 
-## Development status
-This repository is the fresh-start project. The dashboard and navigation are the initial UI foundation; business workflows, persistent storage, authentication, integrations and release testing are still to be implemented.
+## Development roadmap
+1. Inventory catalogue: photos, item codes, sizes, colours, rental rates and availability
+2. Booking management: calendar, reservations, pickup/return, deposits and reminders
+3. Customer records: contact details, preferences, measurements and booking history
+4. Billing: invoices, discounts, advances, balance payments and PDF receipts
+5. Accounts: income, expenses, cash/bank and profit-loss reports
+6. Staff accounts, roles and activity history
+7. WhatsApp notifications and customer communication
+8. Secure sign-in, local database, backup and cloud sync
+9. Shop settings, branding and invoice configuration
+
+## Status
+This is the clean-start foundation. The current screens establish the app structure and navigation; full business workflows, persistent data storage, authentication, external integrations and production release checks are not yet complete.
